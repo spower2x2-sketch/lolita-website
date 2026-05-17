@@ -3,12 +3,12 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>Lolita Luxury Makeup Artist</title>
+<title>ARCO — Italian Luxury Experience</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -16,61 +16,195 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
+scroll-behavior:smooth;
 }
 
 body{
 
-background:#090308;
-
 font-family:'Poppins',sans-serif;
-
-color:white;
-
+background:#0a0908;
 overflow-x:hidden;
+color:white;
+cursor:none;
+}
+
+/* CUSTOM CURSOR */
+
+.cursor{
+
+width:22px;
+height:22px;
+
+border:1px solid #d9b27c;
+border-radius:50%;
+
+position:fixed;
+
+transform:translate(-50%,-50%);
+
+pointer-events:none;
+
+z-index:999999;
+
+backdrop-filter:blur(3px);
+
+transition:
+transform .08s linear,
+width .2s,
+height .2s,
+background .2s;
+}
+
+.cursor-grow{
+
+width:55px;
+height:55px;
+
+background:rgba(217,178,124,.15);
+}
+
+/* LOADER */
+
+.loader{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100vh;
+
+background:#050505;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+z-index:999999;
+
+transition:1.5s;
+}
+
+.loader h1{
+
+font-size:110px;
+
+font-family:'Cinzel',serif;
+
+letter-spacing:18px;
+
+color:#fff;
+
+opacity:0;
+
+animation:fadeIn 2s forwards;
+}
+
+.loader p{
+
+margin-top:15px;
+
+letter-spacing:8px;
+
+color:#d9b27c;
+
+opacity:0;
+
+animation:fadeIn 2s .8s forwards;
+}
+
+@keyframes fadeIn{
+
+to{
+opacity:1;
+}
+
 }
 
 /* BACKGROUND */
 
-.blur1{
+.hero-bg{
 
 position:fixed;
 
-width:600px;
-height:600px;
+top:0;
+left:0;
 
-background:#ff4d8d;
+width:100%;
+height:100%;
 
-top:-200px;
-right:-200px;
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.8)),
+url('https://i.postimg.cc/htzVLJQC/E0522A18-8842-4E2C-A7AA-835F15D18C68.png');
 
-border-radius:50%;
+background-size:cover;
+background-position:center;
 
-filter:blur(200px);
+z-index:-5;
 
-opacity:.15;
-
-z-index:-1;
+animation:bgzoom 20s infinite alternate ease-in-out;
 }
 
-.blur2{
+@keyframes bgzoom{
+
+from{
+transform:scale(1);
+}
+
+to{
+transform:scale(1.08);
+}
+
+}
+
+.overlay{
 
 position:fixed;
 
-width:500px;
-height:500px;
+top:0;
+left:0;
 
-background:#ffc1d6;
+width:100%;
+height:100%;
 
-bottom:-200px;
-left:-200px;
+background:
+radial-gradient(circle at top right,
+rgba(217,178,124,.15),
+transparent 40%);
+
+z-index:-4;
+}
+
+/* GOLD PARTICLES */
+
+.particle{
+
+position:fixed;
+
+width:4px;
+height:4px;
+
+background:#d9b27c;
 
 border-radius:50%;
 
-filter:blur(200px);
+opacity:.3;
 
-opacity:.08;
+animation:float linear infinite;
+}
 
-z-index:-1;
+@keyframes float{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-100vh);
+}
+
 }
 
 /* NAVBAR */
@@ -84,33 +218,46 @@ left:0;
 
 width:100%;
 
-padding:25px 8%;
+padding:24px 7%;
 
 display:flex;
 justify-content:space-between;
 align-items:center;
 
-background:rgba(255,255,255,.03);
+background:rgba(0,0,0,.2);
 
 backdrop-filter:blur(15px);
 
-z-index:999;
+z-index:9999;
 }
 
 .logo{
 
-font-size:42px;
+font-family:'Cinzel',serif;
 
-font-family:'Cormorant Garamond',serif;
+font-size:52px;
 
-font-weight:700;
+letter-spacing:10px;
+}
+
+.logo span{
+
+display:block;
+
+font-size:12px;
+
+letter-spacing:5px;
+
+margin-top:-10px;
+
+color:#d9b27c;
 }
 
 nav ul{
 
 display:flex;
 
-gap:30px;
+gap:35px;
 
 list-style:none;
 }
@@ -126,7 +273,7 @@ transition:.4s;
 
 nav a:hover{
 
-color:#ffbdd5;
+color:#d9b27c;
 }
 
 /* HERO */
@@ -136,80 +283,93 @@ color:#ffbdd5;
 min-height:100vh;
 
 display:flex;
+justify-content:center;
 align-items:center;
 
-padding:140px 8% 80px;
+text-align:center;
+
+padding:150px 20px 80px;
+
+position:relative;
 }
 
 .hero-content{
 
-display:grid;
+max-width:1100px;
 
-grid-template-columns:1fr 1fr;
-
-gap:70px;
-
-align-items:center;
+animation:heroReveal 2s ease;
 }
 
-.hero-image img{
+@keyframes heroReveal{
 
-width:100%;
-
-height:800px;
-
-object-fit:cover;
-
-border-radius:35px;
-
-filter:grayscale(100%);
-
-box-shadow:
-0 0 60px rgba(255,77,141,.15);
-
-animation:float 6s ease-in-out infinite;
+from{
+opacity:0;
+transform:translateY(80px);
 }
 
-.hero-text h1{
+to{
+opacity:1;
+transform:translateY(0);
+}
 
-font-size:140px;
+}
 
-line-height:.85;
+.hero-logo{
 
-font-family:'Cormorant Garamond',serif;
+width:240px;
+
+margin-bottom:25px;
+
+filter:drop-shadow(0 0 40px rgba(217,178,124,.2));
+
+animation:floatLogo 5s infinite ease-in-out;
+}
+
+@keyframes floatLogo{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+.hero h1{
+
+font-size:170px;
+
+font-family:'Cinzel',serif;
+
+letter-spacing:18px;
+
+line-height:1;
 
 margin-bottom:20px;
 
-background:linear-gradient(to right,#fff,#ffbdd5,#fff);
-
--webkit-background-clip:text;
-
--webkit-text-fill-color:transparent;
+text-shadow:
+0 0 50px rgba(217,178,124,.25);
 }
 
-.quote{
+.hero p{
 
-font-size:24px;
+font-size:28px;
 
-font-style:italic;
+max-width:900px;
 
-color:#ffbdd5;
+margin:auto;
 
-margin-bottom:30px;
+line-height:1.9;
+
+color:#e6d1b0;
+
+margin-bottom:45px;
 }
 
-.hero-text p{
-
-line-height:2;
-
-opacity:.8;
-
-margin-bottom:35px;
-}
+/* BUTTONS */
 
 .buttons{
 
 display:flex;
+justify-content:center;
 
 gap:20px;
 
@@ -218,20 +378,27 @@ flex-wrap:wrap;
 
 .btn{
 
-padding:18px 38px;
+padding:20px 44px;
 
-border-radius:60px;
+border-radius:80px;
 
 text-decoration:none;
 
+font-weight:600;
+
 transition:.4s;
+
+position:relative;
+
+overflow:hidden;
 }
 
 .primary{
 
-background:linear-gradient(90deg,#ff4d8d,#ff7fb0);
+background:
+linear-gradient(90deg,#b88746,#f3d7a5);
 
-color:white;
+color:black;
 }
 
 .secondary{
@@ -245,208 +412,247 @@ color:white;
 
 .btn:hover{
 
-transform:translateY(-5px);
+transform:translateY(-7px) scale(1.03);
+
+box-shadow:
+0 0 40px rgba(217,178,124,.25);
 }
 
-/* TITLES */
-
-.section-title{
-
-font-size:70px;
-
-font-family:'Cormorant Garamond',serif;
-
-text-align:center;
-
-margin-bottom:20px;
-}
-
-.section-sub{
-
-text-align:center;
-
-opacity:.7;
-
-max-width:700px;
-
-margin:auto auto 70px;
-
-line-height:2;
-}
-
-/* ABOUT */
+/* GLASS CARDS */
 
 section{
 
 padding:120px 8%;
 }
 
-.about-grid{
+.section-title{
+
+font-size:75px;
+
+text-align:center;
+
+font-family:'Cinzel',serif;
+
+margin-bottom:20px;
+}
+
+.section-sub{
+
+max-width:850px;
+
+margin:auto auto 70px;
+
+text-align:center;
+
+line-height:2;
+
+opacity:.8;
+}
+
+.cards{
 
 display:grid;
 
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
 
-gap:25px;
+gap:30px;
 }
 
 .card{
 
 background:rgba(255,255,255,.05);
 
-padding:45px 30px;
+backdrop-filter:blur(18px);
 
-border-radius:30px;
+border:1px solid rgba(255,255,255,.08);
 
-border:1px solid rgba(255,255,255,.06);
+border-radius:35px;
 
-transition:.4s;
+overflow:hidden;
+
+transition:.6s;
+
+transform-style:preserve-3d;
 }
 
 .card:hover{
 
-transform:translateY(-10px);
+transform:
+rotateX(6deg)
+rotateY(-6deg)
+translateY(-15px);
 
 box-shadow:
-0 0 50px rgba(255,77,141,.15);
+0 0 60px rgba(217,178,124,.18);
+}
+
+.card img{
+
+width:100%;
+height:320px;
+
+object-fit:cover;
+
+transition:1s;
+}
+
+.card:hover img{
+
+transform:scale(1.08);
+}
+
+.card-content{
+
+padding:30px;
 }
 
 .card h3{
 
-font-size:35px;
+font-size:38px;
 
-font-family:'Cormorant Garamond',serif;
+font-family:'Cinzel',serif;
 
 margin-bottom:15px;
 }
 
-/* SERVICES */
+.card p{
 
-.services-grid{
+line-height:1.9;
+
+opacity:.8;
+}
+
+/* EXPERIENCE */
+
+.experience{
 
 display:grid;
 
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
 
 gap:25px;
 }
 
-.service{
+.exp{
 
-background:rgba(255,255,255,.05);
-
-padding:50px 30px;
+padding:50px 35px;
 
 border-radius:35px;
 
-text-align:center;
+background:rgba(255,255,255,.05);
 
-position:relative;
+backdrop-filter:blur(15px);
 
-transition:.4s;
+transition:.5s;
 }
 
-.service:hover{
+.exp:hover{
 
 transform:translateY(-12px);
-}
-
-.discount{
-
-position:absolute;
-
-top:15px;
-right:15px;
-
-background:#ff4d8d;
-
-padding:8px 14px;
-
-border-radius:30px;
-
-font-size:12px;
-}
-
-.service h3{
-
-font-size:38px;
-
-font-family:'Cormorant Garamond',serif;
-
-margin-bottom:10px;
-}
-
-.old{
-
-text-decoration:line-through;
-
-opacity:.4;
-
-margin-bottom:10px;
-}
-
-.price{
-
-font-size:32px;
-
-color:#ffbdd5;
-}
-
-/* GALLERY */
-
-.gallery-grid{
-
-columns:3 250px;
-
-gap:18px;
-}
-
-.gallery-grid img{
-
-width:100%;
-
-margin-bottom:18px;
-
-border-radius:25px;
-
-transition:.4s;
-}
-
-.gallery-grid img:hover{
-
-transform:scale(1.03);
 
 box-shadow:
-0 0 50px rgba(255,77,141,.15);
+0 0 40px rgba(217,178,124,.15);
 }
 
-/* CONTACT */
+.exp h3{
 
-.contact-box{
+font-size:34px;
 
-max-width:900px;
+margin-bottom:15px;
+
+font-family:'Cinzel',serif;
+}
+
+/* BOOKING */
+
+.booking{
+
+max-width:1100px;
 
 margin:auto;
 
+padding:60px;
+
+border-radius:40px;
+
 background:rgba(255,255,255,.05);
 
-padding:70px 40px;
+backdrop-filter:blur(15px);
 
-border-radius:35px;
-
-text-align:center;
+border:1px solid rgba(255,255,255,.08);
 }
 
-.contact-box h2{
+.booking-grid{
 
-font-size:70px;
+display:grid;
 
-font-family:'Cormorant Garamond',serif;
+grid-template-columns:1fr 1fr;
 
-margin-bottom:20px;
+gap:20px;
 }
 
-.contact-links{
+.booking input,
+.booking select,
+.booking textarea{
+
+width:100%;
+
+padding:20px;
+
+background:rgba(255,255,255,.06);
+
+border:none;
+
+border-radius:20px;
+
+color:white;
+
+font-size:16px;
+
+outline:none;
+}
+
+.booking textarea{
+
+height:170px;
+
+resize:none;
+
+margin-top:20px;
+}
+
+.submit{
+
+margin-top:25px;
+
+width:100%;
+
+padding:22px;
+
+border:none;
+
+border-radius:80px;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+background:
+linear-gradient(90deg,#b88746,#f3d7a5);
+
+transition:.4s;
+}
+
+.submit:hover{
+
+transform:translateY(-5px);
+}
+
+/* SOCIAL */
+
+.socials{
 
 display:flex;
 
@@ -455,117 +661,101 @@ justify-content:center;
 gap:20px;
 
 flex-wrap:wrap;
-
-margin-top:30px;
 }
 
-.contact-links a{
+.socials a{
 
 padding:18px 35px;
 
-border-radius:60px;
+border-radius:50px;
 
-background:linear-gradient(90deg,#ff4d8d,#ff7fb0);
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,.08);
+
+color:white;
 
 text-decoration:none;
 
-color:white;
+transition:.4s;
+}
+
+.socials a:hover{
+
+background:#c89b5e;
+
+transform:translateY(-5px);
 }
 
 /* FOOTER */
 
 footer{
 
-padding:30px;
+padding:40px;
 
 text-align:center;
 
-opacity:.4;
+opacity:.5;
 }
 
-/* WHATSAPP */
+/* MUSIC */
 
-.whatsapp{
+.music{
 
 position:fixed;
 
 bottom:25px;
-right:25px;
+left:25px;
 
-width:70px;
-height:70px;
+width:80px;
+height:80px;
 
-background:#25d366;
+border:none;
 
 border-radius:50%;
 
-display:flex;
-justify-content:center;
-align-items:center;
+background:
+linear-gradient(90deg,#b88746,#f3d7a5);
 
-font-size:30px;
+font-size:28px;
 
-text-decoration:none;
+cursor:pointer;
 
-color:white;
-
-z-index:9999;
+z-index:99999;
 
 box-shadow:
-0 0 40px rgba(37,211,102,.4);
-}
-
-/* ANIMATION */
-
-@keyframes float{
-
-0%{
-transform:translateY(0px);
-}
-
-50%{
-transform:translateY(-20px);
-}
-
-100%{
-transform:translateY(0px);
-}
-
+0 0 40px rgba(217,178,124,.25);
 }
 
 /* RESPONSIVE */
 
 @media(max-width:950px){
 
-.hero-content{
+.hero h1{
+
+font-size:90px;
+}
+
+.hero p{
+
+font-size:22px;
+}
+
+.section-title{
+
+font-size:50px;
+}
+
+.booking-grid{
 
 grid-template-columns:1fr;
 }
 
-.hero-text h1{
-
-font-size:80px;
-}
-
-.hero-image img{
-
-height:550px;
-}
-
-}
-
-@media(max-width:768px){
-
 nav ul{
+
 display:none;
-}
-
-.section-title{
-font-size:50px;
-}
-
-.contact-box h2{
-font-size:45px;
 }
 
 }
@@ -576,22 +766,49 @@ font-size:45px;
 
 <body>
 
-<div class="blur1"></div>
-<div class="blur2"></div>
+<div class="loader">
+
+<h1>ARCO</h1>
+
+<p>L’ARTE DEL GUSTO</p>
+
+</div>
+
+<div class="cursor"></div>
+
+<div class="hero-bg"></div>
+
+<div class="overlay"></div>
+
+<audio id="music" loop>
+
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6fda89f1a5.mp3?filename=luxury-lounge-112191.mp3">
+
+</audio>
+
+<button class="music" onclick="toggleMusic()">
+♫
+</button>
 
 <nav>
 
 <div class="logo">
-lolita
+
+ARCO
+
+<span>
+L’arte del Gusto
+</span>
+
 </div>
 
 <ul>
 
-<li><a href="#">Home</a></li>
-<li><a href="#">About</a></li>
-<li><a href="#">Services</a></li>
-<li><a href="#">Gallery</a></li>
-<li><a href="#">Contact</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#booking">Booking</a></li>
+<li><a href="#contact">Contact</a></li>
 
 </ul>
 
@@ -601,38 +818,28 @@ lolita
 
 <div class="hero-content">
 
-<div class="hero-image">
+<img class="hero-logo"
+src="https://i.postimg.cc/65RvqkkC/shʿar-logo-bastayl-rytrw-klasyky-kafyt-wmqhy-qhwt-bsyt.png">
 
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7660_jb1np9">
-
-</div>
-
-<div class="hero-text">
-
-<h1>Lolita</h1>
-
-<div class="quote">
-“Where Beauty Becomes Art.”
-</div>
+<h1>ARCO</h1>
 
 <p>
 
-Luxury Makeup Artist based in Cairo with 5 years of experience in beauty & skincare.
-Certified by Noor El Sabah Center and creator of more than 190 premium makeup looks.
+Italian Luxury Café & Restaurant Experience
+in the heart of Ismailia.
+A cinematic destination inspired by timeless Italian elegance.
 
 </p>
 
 <div class="buttons">
 
-<a href="https://wa.me/201505978924" class="btn primary">
-Book Now
+<a href="#booking" class="btn primary">
+Reserve Experience
 </a>
 
-<a href="https://www.instagram.com/loaamakeupartist" class="btn secondary">
-Instagram
+<a href="#menu" class="btn secondary">
+Explore Luxury
 </a>
-
-</div>
 
 </div>
 
@@ -640,200 +847,221 @@ Instagram
 
 </section>
 
-<section>
+<section id="about">
 
 <h2 class="section-title">
-Luxury Beauty Experience
+A Cinematic Escape
 </h2>
 
 <p class="section-sub">
 
-Professional bridal and event makeup crafted with elegance and premium feminine aesthetics.
+ARCO is more than a restaurant.
+It’s an immersive Italian luxury experience blending architecture,
+golden lighting,
+premium dining,
+and unforgettable moments.
 
 </p>
 
-<div class="about-grid">
+<div class="cards">
 
 <div class="card">
-<h3>5 Years Experience</h3>
-<p>Professional luxury makeup artistry & skincare experience.</p>
-</div>
 
-<div class="card">
-<h3>190+ Looks</h3>
-<p>More than 190 unique luxury makeup looks professionally created.</p>
-</div>
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop">
 
-<div class="card">
-<h3>Certified Artist</h3>
-<p>Certified by Noor El Sabah accredited beauty center.</p>
-</div>
+<div class="card-content">
 
-</div>
-
-</section>
-
-<section>
-
-<h2 class="section-title">
-Services & Pricing
-</h2>
-
-<div class="services-grid">
-
-<div class="service">
-
-<div class="discount">
-25% OFF
-</div>
-
-<h3>Wedding</h3>
-
-<div class="old">
-20,000 EGP
-</div>
-
-<div class="price">
-15,000 EGP
-</div>
-
-</div>
-
-<div class="service">
-
-<div class="discount">
-25% OFF
-</div>
-
-<h3>Engagement</h3>
-
-<div class="old">
-3,300 EGP
-</div>
-
-<div class="price">
-2,500 EGP
-</div>
-
-</div>
-
-<div class="service">
-
-<div class="discount">
-25% OFF
-</div>
-
-<h3>High Soiree</h3>
-
-<div class="old">
-2,000 EGP
-</div>
-
-<div class="price">
-1,500 EGP
-</div>
-
-</div>
-
-<div class="service">
-
-<div class="discount">
-25% OFF
-</div>
-
-<h3>Soiree</h3>
-
-<div class="old">
-1,350 EGP
-</div>
-
-<div class="price">
-1,000 EGP
-</div>
-
-</div>
-
-<div class="service">
-
-<div class="discount">
-25% OFF
-</div>
-
-<h3>Simple Look</h3>
-
-<div class="old">
-1,100 EGP
-</div>
-
-<div class="price">
-800 EGP
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2 class="section-title">
-Signature Looks
-</h2>
-
-<div class="gallery-grid">
-
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7676_txcwbk">
-
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7674_nxhqil">
-
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7671_wramwt">
-
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7672_nmvq2u">
-
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7667_ndog1f">
-
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7663_yuznfq">
-
-<img src="https://res.cloudinary.com/dmeueth2o/image/upload/f_auto,q_auto/IMG_7651_xiisnk">
-
-</div>
-
-</section>
-
-<section>
-
-<div class="contact-box">
-
-<h2>
-Book Your Luxury Look
-</h2>
+<h3>Italian Pizza</h3>
 
 <p>
 
-Cairo, Egypt <br><br>
-
-WhatsApp & Calls: <br>
-
-+20 150 597 8924
+Wood-fired pizza crafted with authentic Italian ingredients and cinematic presentation.
 
 </p>
 
-<div class="contact-links">
+</div>
 
-<a href="https://wa.me/201505978924">
-WhatsApp
-</a>
+</div>
 
-<a href="tel:+201505978924">
-Call Now
-</a>
+<div class="card">
 
-<a href="https://www.instagram.com/loaamakeupartist">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Luxury Pasta</h3>
+
+<p>
+
+Creamy truffle pasta with parmesan textures and elegant Italian vibes.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Tiramisu</h3>
+
+<p>
+
+Classic Italian dessert layered with espresso luxury and rich textures.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2 class="section-title">
+Luxury Experiences
+</h2>
+
+<div class="experience">
+
+<div class="exp">
+
+<h3>Romantic Date</h3>
+
+<p>
+
+Golden lighting and intimate cinematic atmosphere for unforgettable moments.
+
+</p>
+
+</div>
+
+<div class="exp">
+
+<h3>Birthday Events</h3>
+
+<p>
+
+Luxury birthday experiences with elegant decorations and Italian aesthetics.
+
+</p>
+
+</div>
+
+<div class="exp">
+
+<h3>Photo Sessions</h3>
+
+<p>
+
+Fashion-style luxury environment perfect for premium photography sessions.
+
+</p>
+
+</div>
+
+<div class="exp">
+
+<h3>Luxury Coffee</h3>
+
+<p>
+
+Handcrafted coffee experience with smooth lounge music and Italian vibes.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="booking">
+
+<h2 class="section-title">
+Reserve Your Experience
+</h2>
+
+<div class="booking">
+
+<div class="booking-grid">
+
+<input type="text" placeholder="Your Name">
+
+<input type="tel" placeholder="Phone Number">
+
+<input type="date">
+
+<select>
+
+<option>
+Choose Experience
+</option>
+
+<option>
+Romantic Date
+</option>
+
+<option>
+Birthday
+</option>
+
+<option>
+Italian Lunch
+</option>
+
+<option>
+Dinner
+</option>
+
+<option>
+Photo Session
+</option>
+
+</select>
+
+</div>
+
+<textarea placeholder="Special Notes"></textarea>
+
+<button class="submit">
+Reserve Now
+</button>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title">
+Connect With ARCO
+</h2>
+
+<div class="socials">
+
+<a href="https://www.instagram.com/arcoismailia?igsh=Y2ZhZ21xNnV6M283&utm_source=qr" target="_blank">
 Instagram
 </a>
 
-</div>
+<a href="https://www.facebook.com/share/17mT7xnHYj/?mibextid=wwXIfr" target="_blank">
+Facebook
+</a>
+
+<a href="https://www.tiktok.com/@arcoismailia?_r=1&_t=ZS-96QkyNloMDM" target="_blank">
+TikTok
+</a>
+
+<a href="mailto:arcoeg6@gmail.com">
+Email
+</a>
 
 </div>
 
@@ -841,15 +1069,98 @@ Instagram
 
 <footer>
 
-© 2026 Lolita Makeup Artist — All Rights Reserved
+© 2026 ARCO — Italian Luxury Experience — Ismailia
 
 </footer>
 
-<a href="https://wa.me/201505978924" class="whatsapp">
-✦
-</a>
-
 <script>
+
+/* LOADER */
+
+window.onload = ()=>{
+
+setTimeout(()=>{
+
+document.querySelector('.loader').style.opacity='0';
+
+document.querySelector('.loader').style.visibility='hidden';
+
+},2600);
+
+};
+
+/* CUSTOM CURSOR */
+
+const cursor =
+document.querySelector('.cursor');
+
+document.addEventListener('mousemove',e=>{
+
+cursor.style.left = e.clientX+'px';
+
+cursor.style.top = e.clientY+'px';
+
+});
+
+document.querySelectorAll('a,button,.card')
+.forEach(el=>{
+
+el.addEventListener('mouseenter',()=>{
+
+cursor.classList.add('cursor-grow');
+
+});
+
+el.addEventListener('mouseleave',()=>{
+
+cursor.classList.remove('cursor-grow');
+
+});
+
+});
+
+/* MUSIC */
+
+function toggleMusic(){
+
+const music =
+document.getElementById('music');
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+}
+
+/* GOLD PARTICLES */
+
+for(let i=0;i<45;i++){
+
+const p =
+document.createElement('div');
+
+p.classList.add('particle');
+
+p.style.left =
+Math.random()*100+'vw';
+
+p.style.animationDuration =
+5+Math.random()*10+'s';
+
+p.style.opacity =
+Math.random();
+
+document.body.appendChild(p);
+
+}
+
+/* SCROLL REVEAL */
 
 const observer =
 new IntersectionObserver(entries=>{
@@ -858,10 +1169,9 @@ entries.forEach(entry=>{
 
 if(entry.isIntersecting){
 
-entry.target.style.opacity = 1;
+entry.target.style.opacity=1;
 
-entry.target.style.transform =
-'translateY(0px)';
+entry.target.style.transform='translateY(0px)';
 
 }
 
@@ -869,18 +1179,26 @@ entry.target.style.transform =
 
 });
 
-document.querySelectorAll('section,.card,.service,img')
+document.querySelectorAll('.card,.exp,.booking')
 .forEach(el=>{
 
-el.style.opacity = 0;
+el.style.opacity=0;
 
-el.style.transform =
-'translateY(80px)';
+el.style.transform='translateY(80px)';
 
-el.style.transition =
-'1s ease';
+el.style.transition='1.2s ease';
 
 observer.observe(el);
+
+});
+
+/* PARALLAX */
+
+window.addEventListener('mousemove',(e)=>{
+
+document.querySelector('.hero-bg').style.transform =
+`translate(${e.clientX*0.01}px,
+${e.clientY*0.01}px) scale(1.05)`;
 
 });
 
